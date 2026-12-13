@@ -1,5 +1,7 @@
 # ConceptEyeTaxonomy
 
+![pic](pic.png)
+
 Qwen's own tree of words, named by Qwen, laid next to WordNet's — and tens of thousands of two- and
 three-word combos dropped into the same space, so you can fly through it in 3D and see where *hot dog*
 lands compared with *fire truck*.
