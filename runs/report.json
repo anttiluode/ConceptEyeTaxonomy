@@ -1,0 +1,1547 @@
+{
+ "layers": [
+  {
+   "layer": -1,
+   "rho": 0.1001
+  },
+  {
+   "layer": 0,
+   "rho": 0.1249
+  },
+  {
+   "layer": 1,
+   "rho": 0.1185
+  },
+  {
+   "layer": 2,
+   "rho": 0.1217
+  },
+  {
+   "layer": 3,
+   "rho": 0.1363
+  },
+  {
+   "layer": 4,
+   "rho": 0.1642
+  },
+  {
+   "layer": 5,
+   "rho": 0.1565
+  },
+  {
+   "layer": 6,
+   "rho": 0.1607
+  },
+  {
+   "layer": 7,
+   "rho": 0.1641
+  },
+  {
+   "layer": 8,
+   "rho": 0.1742
+  },
+  {
+   "layer": 9,
+   "rho": 0.1613
+  },
+  {
+   "layer": 10,
+   "rho": 0.165
+  },
+  {
+   "layer": 11,
+   "rho": 0.1703
+  },
+  {
+   "layer": 12,
+   "rho": 0.1802
+  }
+ ],
+ "tree_vs_wordnet": {
+  "block": 0.0508,
+  "embedding": 0.0491
+ },
+ "lexname": {
+  "k": 26,
+  "block": 0.1751,
+  "embedding": 0.1198
+ },
+ "node_names": {
+  "all": {
+   "nodes": 7999,
+   "on1": 0.1771,
+   "on3": 0.4303,
+   "member": 0.0576,
+   "null_on1": 0.0592,
+   "null_on1_95": 0.0615
+  },
+  "by_size": [
+   {
+    "sizes": "2-2",
+    "nodes": 3370,
+    "on1": 0.2463,
+    "on3": 0.5552,
+    "member": 0.0516,
+    "climb_median": 2.0
+   },
+   {
+    "sizes": "3-5",
+    "nodes": 2424,
+    "on1": 0.1807,
+    "on3": 0.4361,
+    "member": 0.0545,
+    "climb_median": 2.0
+   },
+   {
+    "sizes": "6-20",
+    "nodes": 1604,
+    "on1": 0.0879,
+    "on3": 0.2662,
+    "member": 0.0586,
+    "climb_median": 1.0
+   },
+   {
+    "sizes": "21-100",
+    "nodes": 479,
+    "on1": 0.0167,
+    "on3": 0.1378,
+    "member": 0.0835,
+    "climb_median": 0.5
+   },
+   {
+    "sizes": "101+",
+    "nodes": 122,
+    "on1": 0.0,
+    "on3": 0.1721,
+    "member": 0.1721,
+    "climb_median": null
+   }
+  ],
+  "climb": [
+   336,
+   215,
+   365,
+   145,
+   98,
+   138,
+   120
+  ]
+ },
+ "word_kinds": {
+  "words": 8000,
+  "on_ancestry": 0.3305,
+  "says_itself": 0.0377,
+  "null": 0.1274
+ },
+ "disagree_pairs": [
+  {
+   "a": "homosexual",
+   "b": "homosexuality",
+   "cos": 0.846,
+   "wordnet": 0.333
+  },
+  {
+   "a": "fascism",
+   "b": "fascist",
+   "cos": 0.824,
+   "wordnet": 0.125
+  },
+  {
+   "a": "incompetent",
+   "b": "incompetence",
+   "cos": 0.824,
+   "wordnet": 0.167
+  },
+  {
+   "a": "contraception",
+   "b": "contraceptive",
+   "cos": 0.816,
+   "wordnet": 0.111
+  },
+  {
+   "a": "compare",
+   "b": "comparing",
+   "cos": 0.801,
+   "wordnet": 0.222
+  },
+  {
+   "a": "communism",
+   "b": "communist",
+   "cos": 0.794,
+   "wordnet": 0.133
+  },
+  {
+   "a": "capitalism",
+   "b": "capitalist",
+   "cos": 0.79,
+   "wordnet": 0.167
+  },
+  {
+   "a": "bourgeoisie",
+   "b": "bourgeois",
+   "cos": 0.785,
+   "wordnet": 0.167
+  },
+  {
+   "a": "socialism",
+   "b": "socialist",
+   "cos": 0.782,
+   "wordnet": 0.133
+  },
+  {
+   "a": "feminism",
+   "b": "feminist",
+   "cos": 0.782,
+   "wordnet": 0.133
+  },
+  {
+   "a": "racist",
+   "b": "racism",
+   "cos": 0.779,
+   "wordnet": 0.125
+  },
+  {
+   "a": "religion",
+   "b": "religious",
+   "cos": 0.77,
+   "wordnet": 0.154
+  },
+  {
+   "a": "homeless",
+   "b": "homelessness",
+   "cos": 0.767,
+   "wordnet": 0.333
+  },
+  {
+   "a": "psychosis",
+   "b": "psychotic",
+   "cos": 0.765,
+   "wordnet": 0.133
+  },
+  {
+   "a": "dictatorship",
+   "b": "dictator",
+   "cos": 0.756,
+   "wordnet": 0.154
+  },
+  {
+   "a": "nationalism",
+   "b": "nationalist",
+   "cos": 0.752,
+   "wordnet": 0.154
+  },
+  {
+   "a": "keeping",
+   "b": "keep",
+   "cos": 0.75,
+   "wordnet": 0.267
+  },
+  {
+   "a": "extremism",
+   "b": "extremist",
+   "cos": 0.746,
+   "wordnet": 0.143
+  },
+  {
+   "a": "defeat",
+   "b": "defeated",
+   "cos": 0.743,
+   "wordnet": 0.333
+  },
+  {
+   "a": "paranoia",
+   "b": "paranoid",
+   "cos": 0.742,
+   "wordnet": 0.118
+  },
+  {
+   "a": "worry",
+   "b": "worrying",
+   "cos": 0.74,
+   "wordnet": 0.333
+  },
+  {
+   "a": "join",
+   "b": "joining",
+   "cos": 0.74,
+   "wordnet": 0.267
+  },
+  {
+   "a": "microscope",
+   "b": "microscopy",
+   "cos": 0.739,
+   "wordnet": 0.095
+  },
+  {
+   "a": "prostitution",
+   "b": "prostitute",
+   "cos": 0.732,
+   "wordnet": 0.111
+  },
+  {
+   "a": "wrestling",
+   "b": "wrestler",
+   "cos": 0.731,
+   "wordnet": 0.125
+  },
+  {
+   "a": "desperation",
+   "b": "desperate",
+   "cos": 0.728,
+   "wordnet": 0.167
+  },
+  {
+   "a": "shaking",
+   "b": "shake",
+   "cos": 0.727,
+   "wordnet": 0.286
+  },
+  {
+   "a": "skeptic",
+   "b": "skepticism",
+   "cos": 0.727,
+   "wordnet": 0.154
+  },
+  {
+   "a": "innocence",
+   "b": "innocent",
+   "cos": 0.722,
+   "wordnet": 0.182
+  },
+  {
+   "a": "put",
+   "b": "putting",
+   "cos": 0.72,
+   "wordnet": 0.182
+  },
+  {
+   "a": "buying",
+   "b": "buy",
+   "cos": 0.719,
+   "wordnet": 0.235
+  },
+  {
+   "a": "diabetic",
+   "b": "diabetes",
+   "cos": 0.715,
+   "wordnet": 0.1
+  },
+  {
+   "a": "bigot",
+   "b": "bigotry",
+   "cos": 0.711,
+   "wordnet": 0.143
+  },
+  {
+   "a": "export",
+   "b": "exporting",
+   "cos": 0.711,
+   "wordnet": 0.133
+  },
+  {
+   "a": "catch",
+   "b": "catching",
+   "cos": 0.71,
+   "wordnet": 0.333
+  },
+  {
+   "a": "rent",
+   "b": "renting",
+   "cos": 0.71,
+   "wordnet": 0.286
+  },
+  {
+   "a": "adolescence",
+   "b": "adolescent",
+   "cos": 0.705,
+   "wordnet": 0.167
+  },
+  {
+   "a": "rendering",
+   "b": "render",
+   "cos": 0.702,
+   "wordnet": 0.25
+  },
+  {
+   "a": "retrospect",
+   "b": "retrospective",
+   "cos": 0.702,
+   "wordnet": 0.235
+  },
+  {
+   "a": "hunting",
+   "b": "hunt",
+   "cos": 0.7,
+   "wordnet": 0.143
+  }
+ ],
+ "disagree_nodes": [
+  {
+   "node": 14602,
+   "size": 28,
+   "qwen": "noun",
+   "wordnet": "entity",
+   "members": [
+    "seine",
+    "die",
+    "das",
+    "tout",
+    "nous",
+    "maar",
+    "nun",
+    "agora",
+    "era",
+    "eta",
+    "yen",
+    "foram"
+   ]
+  },
+  {
+   "node": 14537,
+   "size": 27,
+   "qwen": "fruit",
+   "wordnet": "physical_entity",
+   "members": [
+    "avocado",
+    "mango",
+    "coconut",
+    "pineapple",
+    "potato",
+    "tomato",
+    "squash",
+    "pumpkin",
+    "fruit",
+    "vegetable",
+    "prune",
+    "peach"
+   ]
+  },
+  {
+   "node": 12923,
+   "size": 17,
+   "qwen": "noun",
+   "wordnet": "entity",
+   "members": [
+    "arch",
+    "ass",
+    "imp",
+    "rep",
+    "pat",
+    "ben",
+    "con",
+    "don",
+    "pro",
+    "par",
+    "mar",
+    "col"
+   ]
+  },
+  {
+   "node": 15078,
+   "size": 30,
+   "qwen": "concept",
+   "wordnet": "entity",
+   "members": [
+    "proliferation",
+    "dissemination",
+    "propagation",
+    "diffusion",
+    "dispersion",
+    "circulation",
+    "redistribution",
+    "distribution",
+    "allocation",
+    "coordination",
+    "synchronization",
+    "alignment"
+   ]
+  },
+  {
+   "node": 15010,
+   "size": 29,
+   "qwen": "animal",
+   "wordnet": "entity",
+   "members": [
+    "firm",
+    "fir",
+    "bog",
+    "rig",
+    "jig",
+    "rand",
+    "rein",
+    "fin",
+    "rib",
+    "rip",
+    "bra",
+    "rag"
+   ]
+  },
+  {
+   "node": 15131,
+   "size": 30,
+   "qwen": "animal",
+   "wordnet": "entity",
+   "members": [
+    "boa",
+    "cameo",
+    "bola",
+    "polo",
+    "halo",
+    "gala",
+    "mogul",
+    "mesa",
+    "pueblo",
+    "derby",
+    "rocker",
+    "rover"
+   ]
+  },
+  {
+   "node": 14838,
+   "size": 26,
+   "qwen": "noun",
+   "wordnet": "entity",
+   "members": [
+    "kat",
+    "kor",
+    "kos",
+    "bud",
+    "bur",
+    "cul",
+    "cum",
+    "hod",
+    "bod",
+    "dol",
+    "pod",
+    "pes"
+   ]
+  },
+  {
+   "node": 11794,
+   "size": 13,
+   "qwen": "noun",
+   "wordnet": "entity",
+   "members": [
+    "pat",
+    "ben",
+    "con",
+    "don",
+    "pro",
+    "par",
+    "mar",
+    "col",
+    "sol",
+    "pol",
+    "tit",
+    "cur"
+   ]
+  },
+  {
+   "node": 15190,
+   "size": 29,
+   "qwen": "object",
+   "wordnet": "entity",
+   "members": [
+    "grate",
+    "grille",
+    "mesh",
+    "lattice",
+    "foil",
+    "spoiler",
+    "weir",
+    "funnel",
+    "sieve",
+    "trough",
+    "conduit",
+    "curb"
+   ]
+  },
+  {
+   "node": 15254,
+   "size": 30,
+   "qwen": "noun",
+   "wordnet": "entity",
+   "members": [
+    "pap",
+    "pel",
+    "pul",
+    "pale",
+    "pall",
+    "pal",
+    "gal",
+    "gall",
+    "guar",
+    "gar",
+    "gam",
+    "cop"
+   ]
+  },
+  {
+   "node": 15271,
+   "size": 30,
+   "qwen": "object",
+   "wordnet": "entity",
+   "members": [
+    "flat",
+    "flats",
+    "spring",
+    "straight",
+    "sharp",
+    "short",
+    "brief",
+    "instant",
+    "rapid",
+    "fast",
+    "quick",
+    "middle"
+   ]
+  },
+  {
+   "node": 15046,
+   "size": 25,
+   "qwen": "object",
+   "wordnet": "entity",
+   "members": [
+    "lap",
+    "lac",
+    "limp",
+    "ling",
+    "lam",
+    "lav",
+    "sty",
+    "nit",
+    "nim",
+    "rot",
+    "rut",
+    "lat"
+   ]
+  },
+  {
+   "node": 15305,
+   "size": 29,
+   "qwen": "creature",
+   "wordnet": "entity",
+   "members": [
+    "shadow",
+    "ghost",
+    "phantom",
+    "monster",
+    "creature",
+    "beast",
+    "evil",
+    "villain",
+    "daemon",
+    "devil",
+    "demon",
+    "elf"
+   ]
+  },
+  {
+   "node": 15321,
+   "size": 29,
+   "qwen": "noun",
+   "wordnet": "entity",
+   "members": [
+    "smack",
+    "clap",
+    "slap",
+    "slash",
+    "smash",
+    "slam",
+    "slick",
+    "slack",
+    "slug",
+    "slab",
+    "spit",
+    "spat"
+   ]
+  },
+  {
+   "node": 15005,
+   "size": 24,
+   "qwen": "noun",
+   "wordnet": "entity",
+   "members": [
+    "pip",
+    "pep",
+    "pimp",
+    "pomp",
+    "pom",
+    "sir",
+    "sire",
+    "sap",
+    "sod",
+    "sop",
+    "mole",
+    "moll"
+   ]
+  },
+  {
+   "node": 15279,
+   "size": 28,
+   "qwen": "noun",
+   "wordnet": "entity",
+   "members": [
+    "hostility",
+    "hostile",
+    "cruelty",
+    "aggression",
+    "violence",
+    "brutality",
+    "piracy",
+    "plagiarism",
+    "fraud",
+    "corruption",
+    "bribery",
+    "defamation"
+   ]
+  },
+  {
+   "node": 15290,
+   "size": 28,
+   "qwen": "noun",
+   "wordnet": "entity",
+   "members": [
+    "ache",
+    "ire",
+    "ail",
+    "ana",
+    "ani",
+    "ace",
+    "ale",
+    "dab",
+    "aba",
+    "ado",
+    "ode",
+    "ante"
+   ]
+  },
+  {
+   "node": 15385,
+   "size": 30,
+   "qwen": "substance",
+   "wordnet": "entity",
+   "members": [
+    "saturation",
+    "immersion",
+    "infiltration",
+    "penetration",
+    "absorption",
+    "uptake",
+    "ingestion",
+    "ventilation",
+    "insulation",
+    "induction",
+    "combustion",
+    "ignition"
+   ]
+  },
+  {
+   "node": 15355,
+   "size": 29,
+   "qwen": "object",
+   "wordnet": "entity",
+   "members": [
+    "arrow",
+    "bow",
+    "horn",
+    "bell",
+    "bar",
+    "bars",
+    "peg",
+    "pin",
+    "pole",
+    "rod",
+    "bolt",
+    "screw"
+   ]
+  },
+  {
+   "node": 12464,
+   "size": 12,
+   "qwen": "noun",
+   "wordnet": "abstraction",
+   "members": [
+    "first",
+    "second",
+    "third",
+    "twentieth",
+    "nineteenth",
+    "sixth",
+    "fifth",
+    "fourth",
+    "tenth",
+    "ninth",
+    "seventh",
+    "eighth"
+   ]
+  },
+  {
+   "node": 15137,
+   "size": 25,
+   "qwen": "noun",
+   "wordnet": "abstraction",
+   "members": [
+    "pleasure",
+    "enjoyment",
+    "happiness",
+    "prosperity",
+    "satisfaction",
+    "dissatisfaction",
+    "disappointment",
+    "frustration",
+    "excitement",
+    "enthusiasm",
+    "anticipation",
+    "resentment"
+   ]
+  },
+  {
+   "node": 15069,
+   "size": 24,
+   "qwen": "noun",
+   "wordnet": "entity",
+   "members": [
+    "jerk",
+    "gyro",
+    "fret",
+    "riff",
+    "churn",
+    "jitter",
+    "glitch",
+    "knack",
+    "penchant",
+    "snatch",
+    "snag",
+    "trick"
+   ]
+  },
+  {
+   "node": 15153,
+   "size": 25,
+   "qwen": "concept",
+   "wordnet": "entity",
+   "members": [
+    "parameter",
+    "attribute",
+    "property",
+    "resource",
+    "data",
+    "datum",
+    "payload",
+    "metadata",
+    "aspect",
+    "facet",
+    "fact",
+    "factor"
+   ]
+  },
+  {
+   "node": 15370,
+   "size": 29,
+   "qwen": "animal",
+   "wordnet": "physical_entity",
+   "members": [
+    "shrimp",
+    "seafood",
+    "squid",
+    "clam",
+    "crab",
+    "lobster",
+    "tuna",
+    "fish",
+    "salmon",
+    "trout",
+    "brill",
+    "perch"
+   ]
+  },
+  {
+   "node": 14901,
+   "size": 22,
+   "qwen": "emotion",
+   "wordnet": "entity",
+   "members": [
+    "desperation",
+    "desperate",
+    "despair",
+    "dismay",
+    "angst",
+    "agony",
+    "anguish",
+    "hardship",
+    "adversity",
+    "misery",
+    "insecurity",
+    "strife"
+   ]
+  }
+ ],
+ "combos": [
+  {
+   "type": "wordnet pair",
+   "n": 14822,
+   "head": 0.5097,
+   "modifier": 0.1833,
+   "novelty": 0.6876
+  },
+  {
+   "type": "control pair",
+   "n": 13458,
+   "head": 0.6638,
+   "modifier": 0.1038,
+   "novelty": 0.531
+  },
+  {
+   "type": "random pair",
+   "n": 20000,
+   "head": 0.7016,
+   "modifier": 0.0941,
+   "novelty": 0.4846
+  },
+  {
+   "type": "wordnet triple",
+   "n": 534,
+   "head": 0.4908,
+   "modifier": 0.1153,
+   "novelty": 0.7138
+  },
+  {
+   "type": "control triple",
+   "n": 400,
+   "head": 0.6603,
+   "modifier": 0.0532,
+   "novelty": 0.542
+  },
+  {
+   "type": "random triple",
+   "n": 10000,
+   "head": 0.696,
+   "modifier": 0.041,
+   "novelty": 0.4992
+  }
+ ],
+ "category_gain": [
+  {
+   "words": 2,
+   "wordnet_says": "not compositional",
+   "n": 4464,
+   "mean": 0.0231,
+   "ci95": [
+    0.0204,
+    0.0258
+   ],
+   "share_positive": 0.5853
+  },
+  {
+   "words": 2,
+   "wordnet_says": "compositional",
+   "n": 8994,
+   "mean": -0.0074,
+   "ci95": [
+    -0.0093,
+    -0.0055
+   ],
+   "share_positive": 0.4401
+  },
+  {
+   "words": 3,
+   "wordnet_says": "not compositional",
+   "n": 140,
+   "mean": 0.0282,
+   "ci95": [
+    0.0117,
+    0.0441
+   ],
+   "share_positive": 0.5857
+  },
+  {
+   "words": 3,
+   "wordnet_says": "compositional",
+   "n": 260,
+   "mean": -0.0122,
+   "ci95": [
+    -0.023,
+    -0.0008
+   ],
+   "share_positive": 0.3885
+  }
+ ],
+ "category_rank": [
+  {
+   "type": "wordnet pair",
+   "n": 13458,
+   "median_rank": 186.0,
+   "top10": 0.2023
+  },
+  {
+   "type": "control pair",
+   "n": 13458,
+   "median_rank": 265.0,
+   "top10": 0.1769
+  },
+  {
+   "type": "wordnet triple",
+   "n": 400,
+   "median_rank": 116.5,
+   "top10": 0.21
+  },
+  {
+   "type": "control triple",
+   "n": 400,
+   "median_rank": 215.5,
+   "top10": 0.1725
+  }
+ ],
+ "combo_names": [
+  {
+   "type": "wordnet pair",
+   "n": 14822,
+   "head": 0.6984,
+   "modifier": 0.0225,
+   "wordnet_ancestry": 0.062,
+   "other": 0.217
+  },
+  {
+   "type": "control pair",
+   "n": 4000,
+   "head": 0.8482,
+   "modifier": 0.0003,
+   "wordnet_ancestry": 0.0,
+   "other": 0.1515
+  },
+  {
+   "type": "random pair",
+   "n": 3000,
+   "head": 0.7713,
+   "modifier": 0.0007,
+   "wordnet_ancestry": 0.0,
+   "other": 0.228
+  },
+  {
+   "type": "wordnet triple",
+   "n": 534,
+   "head": 0.6723,
+   "modifier": 0.0262,
+   "wordnet_ancestry": 0.0768,
+   "other": 0.2247
+  },
+  {
+   "type": "control triple",
+   "n": 400,
+   "head": 0.9,
+   "modifier": 0.0,
+   "wordnet_ancestry": 0.0,
+   "other": 0.1
+  },
+  {
+   "type": "random triple",
+   "n": 1500,
+   "head": 0.7887,
+   "modifier": 0.0,
+   "wordnet_ancestry": 0.0,
+   "other": 0.2113
+  }
+ ],
+ "combo_examples": {
+  "most_novel": [
+   {
+    "combo": "loss leader",
+    "comp": 1,
+    "said": "item",
+    "near": [
+     "bribery",
+     "placebo",
+     "hostage"
+    ],
+    "novelty": 0.994
+   },
+   {
+    "combo": "brain drain",
+    "comp": 1,
+    "said": "person",
+    "near": [
+     "manpower",
+     "immigrant",
+     "genocide"
+    ],
+    "novelty": 0.988
+   },
+   {
+    "combo": "flash point",
+    "comp": 0,
+    "said": "flash",
+    "near": [
+     "solvent",
+     "viscosity",
+     "lipid"
+    ],
+    "novelty": 0.986
+   },
+   {
+    "combo": "burn center",
+    "comp": 1,
+    "said": "patient",
+    "near": [
+     "anesthesia",
+     "ambulance",
+     "trauma"
+    ],
+    "novelty": 0.985
+   },
+   {
+    "combo": "lip service",
+    "comp": 0,
+    "said": "service",
+    "near": [
+     "homage",
+     "hypocrisy",
+     "mockery"
+    ],
+    "novelty": 0.985
+   },
+   {
+    "combo": "call center",
+    "comp": 1,
+    "said": "item",
+    "near": [
+     "warehouse",
+     "restaurant",
+     "healthcare"
+    ],
+    "novelty": 0.984
+   },
+   {
+    "combo": "slip ring",
+    "comp": 0,
+    "said": "ring",
+    "near": [
+     "coupling",
+     "indexer",
+     "hinge"
+    ],
+    "novelty": 0.984
+   },
+   {
+    "combo": "triple sec",
+    "comp": 0,
+    "said": "spirit",
+    "near": [
+     "bourbon",
+     "gin",
+     "sake"
+    ],
+    "novelty": 0.983
+   },
+   {
+    "combo": "straw man",
+    "comp": 0,
+    "said": "man",
+    "near": [
+     "misinformation",
+     "hoax",
+     "stereotype"
+    ],
+    "novelty": 0.982
+   },
+   {
+    "combo": "dot product",
+    "comp": 0,
+    "said": "dot",
+    "near": [
+     "quaternion",
+     "cosine",
+     "quadratic"
+    ],
+    "novelty": 0.981
+   },
+   {
+    "combo": "least common multiple",
+    "comp": 1,
+    "said": "least",
+    "near": [
+     "lcm",
+     "multiplication",
+     "factorial"
+    ],
+    "novelty": 0.981
+   },
+   {
+    "combo": "free will",
+    "comp": 0,
+    "said": "will",
+    "near": [
+     "democracy",
+     "conscience",
+     "faith"
+    ],
+    "novelty": 0.98
+   },
+   {
+    "combo": "power point",
+    "comp": 1,
+    "said": "slide",
+    "near": [
+     "projector",
+     "keynote",
+     "presentation"
+    ],
+    "novelty": 0.979
+   },
+   {
+    "combo": "still life",
+    "comp": 0,
+    "said": "still",
+    "near": [
+     "centerpiece",
+     "altar",
+     "portrait"
+    ],
+    "novelty": 0.979
+   },
+   {
+    "combo": "credit crunch",
+    "comp": 0,
+    "said": "noun",
+    "near": [
+     "recession",
+     "austerity",
+     "bankruptcy"
+    ],
+    "novelty": 0.979
+   },
+   {
+    "combo": "leap second",
+    "comp": 1,
+    "said": "second",
+    "near": [
+     "randomness",
+     "quaternion",
+     "entropy"
+    ],
+    "novelty": 0.979
+   },
+   {
+    "combo": "goal line",
+    "comp": 1,
+    "said": "line",
+    "near": [
+     "referee",
+     "goalie",
+     "touchdown"
+    ],
+    "novelty": 0.978
+   },
+   {
+    "combo": "confidence man",
+    "comp": 0,
+    "said": "con",
+    "near": [
+     "scam",
+     "thief",
+     "extortion"
+    ],
+    "novelty": 0.978
+   },
+   {
+    "combo": "motor home",
+    "comp": 0,
+    "said": "rv",
+    "near": [
+     "camper",
+     "caravan",
+     "camping"
+    ],
+    "novelty": 0.977
+   },
+   {
+    "combo": "fair use",
+    "comp": 1,
+    "said": "item",
+    "near": [
+     "defamation",
+     "plagiarism",
+     "copyright"
+    ],
+    "novelty": 0.977
+   },
+   {
+    "combo": "hat trick",
+    "comp": 0,
+    "said": "trick",
+    "near": [
+     "jihad",
+     "touchdown",
+     "innings"
+    ],
+    "novelty": 0.976
+   },
+   {
+    "combo": "day care",
+    "comp": 0,
+    "said": "care",
+    "near": [
+     "daycare",
+     "kindergarten",
+     "childcare"
+    ],
+    "novelty": 0.976
+   },
+   {
+    "combo": "well point",
+    "comp": 0,
+    "said": "point",
+    "near": [
+     "lattice",
+     "weir",
+     "manifold"
+    ],
+    "novelty": 0.976
+   },
+   {
+    "combo": "rip current",
+    "comp": 1,
+    "said": "current",
+    "near": [
+     "kayak",
+     "tsunami",
+     "railing"
+    ],
+    "novelty": 0.976
+   },
+   {
+    "combo": "silver lining",
+    "comp": 0,
+    "said": "line",
+    "near": [
+     "downside",
+     "positivity",
+     "negativity"
+    ],
+    "novelty": 0.976
+   },
+   {
+    "combo": "field event",
+    "comp": 1,
+    "said": "event",
+    "near": [
+     "hurdles",
+     "fencing",
+     "athletics"
+    ],
+    "novelty": 0.975
+   },
+   {
+    "combo": "shot put",
+    "comp": 0,
+    "said": "stone",
+    "near": [
+     "softball",
+     "hurdles",
+     "catapult"
+    ],
+    "novelty": 0.975
+   },
+   {
+    "combo": "pole position",
+    "comp": 1,
+    "said": "position",
+    "near": [
+     "podium",
+     "forefront",
+     "centerpiece"
+    ],
+    "novelty": 0.975
+   },
+   {
+    "combo": "jet lag",
+    "comp": 0,
+    "said": "lag",
+    "near": [
+     "insomnia",
+     "malaria",
+     "migraine"
+    ],
+    "novelty": 0.975
+   },
+   {
+    "combo": "close call",
+    "comp": 0,
+    "said": "call",
+    "near": [
+     "brink",
+     "coincidence",
+     "dilemma"
+    ],
+    "novelty": 0.974
+   }
+  ],
+  "least_novel": [
+   {
+    "combo": "block anesthesia",
+    "comp": 1,
+    "said": "an",
+    "near": [
+     "chemotherapy",
+     "paralysis",
+     "acupuncture"
+    ],
+    "novelty": 0.192
+   },
+   {
+    "combo": "male orgasm",
+    "comp": 1,
+    "said": "org",
+    "near": [
+     "blowjob",
+     "masturbation",
+     "libido"
+    ],
+    "novelty": 0.188
+   },
+   {
+    "combo": "ordinary bicycle",
+    "comp": 1,
+    "said": "bicycle",
+    "near": [
+     "bike",
+     "scooter",
+     "motorcycle"
+    ],
+    "novelty": 0.188
+   },
+   {
+    "combo": "common barley",
+    "comp": 1,
+    "said": "bar",
+    "near": [
+     "oat",
+     "maize",
+     "rice"
+    ],
+    "novelty": 0.187
+   },
+   {
+    "combo": "stick cinnamon",
+    "comp": 1,
+    "said": "cinnamon",
+    "near": [
+     "ginger",
+     "caramel",
+     "lavender"
+    ],
+    "novelty": 0.186
+   },
+   {
+    "combo": "iceberg lettuce",
+    "comp": 1,
+    "said": "let",
+    "near": [
+     "cucumber",
+     "cabbage",
+     "salad"
+    ],
+    "novelty": 0.184
+   },
+   {
+    "combo": "repeating firearm",
+    "comp": 1,
+    "said": "weapon",
+    "near": [
+     "handgun",
+     "pistol",
+     "rifle"
+    ],
+    "novelty": 0.18
+   },
+   {
+    "combo": "stem lettuce",
+    "comp": 1,
+    "said": "let",
+    "near": [
+     "cucumber",
+     "cabbage",
+     "salad"
+    ],
+    "novelty": 0.178
+   },
+   {
+    "combo": "male genitals",
+    "comp": 1,
+    "said": "gen",
+    "near": [
+     "penis",
+     "anus",
+     "clit"
+    ],
+    "novelty": 0.176
+   },
+   {
+    "combo": "paranoid schizophrenia",
+    "comp": 1,
+    "said": "term",
+    "near": [
+     "psychosis",
+     "psychotic",
+     "dementia"
+    ],
+    "novelty": 0.174
+   },
+   {
+    "combo": "straight flute",
+    "comp": 0,
+    "said": "fl",
+    "near": [
+     "violin",
+     "trumpet",
+     "guitar"
+    ],
+    "novelty": 0.168
+   },
+   {
+    "combo": "shoulder holster",
+    "comp": 1,
+    "said": "holster",
+    "near": [
+     "harness",
+     "holder",
+     "strap"
+    ],
+    "novelty": 0.157
+   },
+   {
+    "combo": "common lettuce",
+    "comp": 1,
+    "said": "let",
+    "near": [
+     "cucumber",
+     "cabbage",
+     "celery"
+    ],
+    "novelty": 0.152
+   },
+   {
+    "combo": "front projector",
+    "comp": 1,
+    "said": "project",
+    "near": [
+     "projection",
+     "printer",
+     "amplifier"
+    ],
+    "novelty": 0.133
+   },
+   {
+    "combo": "borderline schizophrenia",
+    "comp": 1,
+    "said": "noun",
+    "near": [
+     "psychosis",
+     "psychotic",
+     "dementia"
+    ],
+    "novelty": 0.11
+   }
+  ]
+ }
+}
