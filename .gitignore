@@ -1,0 +1,4 @@
+runs/words.npy
+runs/combos.npy
+__pycache__/
+*.pyc

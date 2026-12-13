@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConceptEye Taxonomy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --space: #0b1022;          /* the canvas: always night, the points glow on it */
+  --panel: rgba(16, 22, 44, 0.82);
+  --panel-solid: #121a33;
+  --ink: #e7eaf4;
+  --muted: #8f98b4;
+  --line: rgba(143, 152, 180, 0.22);
+  --qwen: #f2cf74;           /* Qwen's own words: gold, everywhere */
+  --wordnet: #79cfe3;        /* WordNet's words: cyan, everywhere */
+  --miss: #e98b6a;           /* Qwen's name not on WordNet's ancestry */
+  --focus: #ffffff;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --panel: rgba(250, 249, 245, 0.9); --panel-solid: #faf9f5; --ink: #1b2035; --muted: #5d6580;
+    --line: rgba(40, 50, 80, 0.16); --qwen: #9a6b00; --wordnet: #0f7d99; --miss: #b4482a; --focus: #1b2035;
+  }
+}
+:root[data-theme="light"] {
+  --panel: rgba(250, 249, 245, 0.9); --panel-solid: #faf9f5; --ink: #1b2035; --muted: #5d6580;
+  --line: rgba(40, 50, 80, 0.16); --qwen: #9a6b00; --wordnet: #0f7d99; --miss: #b4482a; --focus: #1b2035;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--space); color: var(--ink);
+  font: 14px/1.45 "Instrument Sans", ui-sans-serif, system-ui, sans-serif; }
+canvas#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.lb { position: absolute; left: 0; top: 0; white-space: nowrap; transform-origin: 0 0; will-change: transform;
+  font-size: 12px; color: rgba(231, 234, 244, 0.86); text-shadow: 0 0 4px #0b1022, 0 0 2px #0b1022; }
+.lb.node { font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: 17px; color: #f2cf74; }
+.lb.node.miss { color: #f0a488; }
+.lb.combo { font-size: 11px; color: rgba(214, 200, 255, 0.78); }
+.lb.sel { color: #fff; font-weight: 600; }
+
+.panel { position: fixed; background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--line); border-radius: 12px; }
+#ctl { left: 16px; top: 16px; width: 300px; max-height: calc(100% - 32px); overflow: auto; padding: 16px; }
+#info { right: 16px; top: 16px; width: 360px; max-height: calc(100% - 32px); overflow: auto; padding: 18px; display: none; }
+h1 { font: italic 500 26px/1.1 "Newsreader", Georgia, serif; margin: 0 0 6px; letter-spacing: -0.01em; }
+.lede { color: var(--muted); margin: 0 0 14px; max-width: 34ch; }
+.lede b { font-weight: 500; }
+.q { color: var(--qwen); } .w { color: var(--wordnet); } .m { color: var(--miss); }
+.qn { font-family: "Newsreader", Georgia, serif; font-style: italic; color: var(--qwen); font-size: 1.12em; }
+.group { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.group > .t { font-weight: 600; margin-bottom: 8px; }
+label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: rgba(143,152,180,0.12); border-radius: 9px; padding: 3px; }
+.seg button { font: inherit; color: var(--muted); background: transparent; border: 0; border-radius: 7px; padding: 7px 0; cursor: pointer; }
+.seg button.on { background: var(--panel-solid); color: var(--ink); box-shadow: 0 1px 0 rgba(0,0,0,0.25); }
+input[type=range] { width: 100%; accent-color: var(--qwen); }
+input[type=search] { width: 100%; font: inherit; color: var(--ink); background: rgba(143,152,180,0.12);
+  border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; }
+button:focus-visible, input:focus-visible, select:focus-visible, .sug:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+select { width: 100%; font: inherit; color: var(--ink); background: rgba(143,152,180,0.12); border: 1px solid var(--line);
+  border-radius: 9px; padding: 7px 9px; }
+select option { background: var(--panel-solid); }
+.row { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12.5px; }
+.row b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+#sugs { margin-top: 6px; }
+.sug { display: block; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: 0;
+  padding: 5px 6px; border-radius: 6px; cursor: pointer; }
+.sug:hover { background: rgba(143,152,180,0.16); }
+.sug small { color: var(--muted); margin-left: 6px; }
+.types label { justify-content: space-between; padding: 2px 0; }
+.types label span:first-child { display: flex; align-items: center; gap: 8px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.types small { color: var(--muted); font-variant-numeric: tabular-nums; }
+#legend { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 12px; }
+#legend button { all: unset; display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 2px 0; color: var(--ink); }
+#legend button.off { opacity: 0.35; }
+#legend button:focus-visible { outline: 2px solid var(--focus); }
+.hint { color: var(--muted); font-size: 12px; margin-top: 10px; }
+
+#info h2 { font-size: 22px; font-weight: 600; margin: 0 0 2px; letter-spacing: -0.01em; }
+#info .sub { color: var(--muted); margin-bottom: 12px; }
+#info .close { position: absolute; right: 10px; top: 8px; font: 20px/1 inherit; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 6px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.chain { list-style: none; padding: 0; margin: 0; }
+.chain li { padding: 2px 0 2px 10px; border-left: 2px solid var(--line); }
+.chain.qc li { border-color: rgba(242, 207, 116, 0.45); }
+.chain.wc li { border-color: rgba(121, 207, 227, 0.45); color: var(--wordnet); }
+.chain li small { color: var(--muted); font-style: normal; font-family: "Instrument Sans", sans-serif; font-size: 11px; margin-left: 4px; }
+.chain button { all: unset; cursor: pointer; }
+.chain button:hover { text-decoration: underline; }
+.k { color: var(--muted); font-size: 12px; margin: 12px 0 4px; }
+.members { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.members button { all: unset; cursor: pointer; }
+.members button:hover { text-decoration: underline; }
+.big { font-size: 15px; }
+
+#find table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+#find td { padding: 2px 0; } #find td:last-child { text-align: right; }
+#bars { display: flex; align-items: flex-end; gap: 2px; height: 46px; margin: 6px 0 2px; }
+#bars div { flex: 1; background: var(--wordnet); border-radius: 2px 2px 0 0; min-height: 1px; }
+#barsx { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+
+#empty { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 16px; }
+#empty .panel { position: static; max-width: 560px; padding: 24px; }
+#empty code { background: rgba(143,152,180,0.16); padding: 1px 5px; border-radius: 4px; }
+#empty pre { background: rgba(143,152,180,0.12); padding: 12px; border-radius: 8px; overflow: auto; }
+#toggle { display: none; position: fixed; left: 16px; top: 16px; z-index: 3; font: inherit; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; }
+#loading { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--muted); }
+
+@media (max-width: 760px) {
+  #ctl { width: auto; right: 16px; top: 60px; max-height: 55%; display: none; }
+  #ctl.open { display: block; }
+  #toggle { display: block; }
+  #info { left: 16px; right: 16px; width: auto; top: auto; bottom: 16px; max-height: 50%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="labels"></div>
+<div id="loading">Loading the map…</div>
+<button id="toggle" aria-expanded="false" aria-controls="ctl">Controls</button>
+
+<div id="ctl" class="panel">
+  <h1>Qwen's tree of words</h1>
+  <p class="lede">Every word as Qwen holds it, joined into a tree. Each branch is named by Qwen
+    <span class="q">in gold</span>; <span class="w">WordNet's</span> taxonomy is in cyan.</p>
+
+  <input type="search" id="search" placeholder="Find a word, a combo or a branch" autocomplete="off" aria-label="Find a word, a combo or a branch">
+  <div id="sugs"></div>
+
+  <div class="group">
+    <div class="seg" role="group" aria-label="Layout">
+      <button id="mCloud" class="on">Cloud</button><button id="mTree">Tree</button>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="t">Branches</div>
+    <div class="row"><span>Draw branches of at least</span><b id="edgeV"></b></div>
+    <input type="range" id="edgeMin" min="0" max="100" value="40" aria-label="Smallest branch drawn">
+    <div class="row"><span>Name branches of at least</span><b id="nameV"></b></div>
+    <input type="range" id="nameMin" min="0" max="100" value="62" aria-label="Smallest branch named">
+    <div class="row" style="margin-top:6px"><span><span class="q">gold</span> Qwen's name is a WordNet ancestor of every member, <span class="m">coral</span> it is not</span></div>
+  </div>
+
+  <div class="group">
+    <div class="t">Colour the words by</div>
+    <select id="colorBy" aria-label="Colour the words by">
+      <option value="wordnet">WordNet's category (first sense)</option>
+      <option value="qwen">Qwen's branch (tree cut to as many)</option>
+    </select>
+    <div id="legend" style="margin-top:8px"></div>
+  </div>
+
+  <div class="group types">
+    <div class="t">Combos</div>
+    <div id="types"></div>
+    <select id="comboColor" style="margin-top:6px" aria-label="Colour the combos by">
+      <option value="type">Colour combos by kind</option>
+      <option value="near">Colour combos by the word they land near</option>
+    </select>
+  </div>
+
+  <div class="group" id="find"></div>
+  <p class="hint">Drag to turn, scroll to zoom, right-drag to pan. W A S D to fly, Q E up and down.
+    Click any point. Esc lets go.</p>
+</div>
+
+<div id="info" class="panel" aria-live="polite"><button class="close" aria-label="Close">×</button><div id="infoBody"></div></div>
+
+<div id="empty"><div class="panel">
+  <h1>No map yet</h1>
+  <p class="lede" style="max-width:none">This page draws <code>runs/map.json</code>, which <code>run.py</code> writes after
+    reading Qwen3-1.7B on your machine.</p>
+<pre>python3.13 -m pip install -r requirements.txt
+python3.13 run.py
+python3.13 -m http.server</pre>
+  <p class="lede" style="max-width:none">Then open <code>http://localhost:8000</code>. Another file: add <code>?data=path/to/map.json</code>.</p>
+</div></div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const SRC = new URLSearchParams(location.search).get("data") || "runs/map.json";
+let M;
+try {
+  const r = await fetch(SRC);
+  if (!r.ok) throw new Error(r.status);
+  M = await r.json();
+} catch (e) {
+  $("#loading").remove(); $("#ctl").style.display = "none"; $("#empty").style.display = "flex";
+  throw e;
+}
+$("#loading").remove();
+
+// ------------------------------------------------------------------ data
+const Wd = M.words, Tr = M.tree, Cb = M.combos;
+const N = Wd.w.length, K = Tr.l.length, NC = Cb.t.length, NN = N + K;
+const R = 120;
+const size = (id) => (id < N ? 1 : Tr.n[id - N]);
+const parent = new Int32Array(NN).fill(-1);
+for (let i = 0; i < K; i++) { parent[Tr.l[i]] = N + i; parent[Tr.r[i]] = N + i; }
+const cloud = new Float32Array(3 * NN), tree = new Float32Array(3 * NN), dir = new Float32Array(3 * NN);
+let cx = 0, cy = 0, cz = 0;
+for (let i = 0; i < N; i++) { cloud.set(Wd.p.slice(3 * i, 3 * i + 3), 3 * i); cx += Wd.p[3 * i]; cy += Wd.p[3 * i + 1]; cz += Wd.p[3 * i + 2]; }
+cx /= N; cy /= N; cz /= N;
+for (let i = 0; i < N; i++) {
+  let x = cloud[3 * i] - cx, y = cloud[3 * i + 1] - cy, z = cloud[3 * i + 2] - cz, n = Math.hypot(x, y, z) || 1;
+  dir[3 * i] = x / n; dir[3 * i + 1] = y / n; dir[3 * i + 2] = z / n;
+}
+const hs = Tr.h.filter((h) => h > 0), hmin = Math.min(...hs.slice(0, 2000)) || 1e-3, hroot = Tr.h[K - 1];
+for (let i = 0; i < K; i++) {
+  const a = Tr.l[i], b = Tr.r[i], sa = size(a), sb = size(b), id = N + i;
+  for (let d = 0; d < 3; d++) {
+    cloud[3 * id + d] = (cloud[3 * a + d] * sa + cloud[3 * b + d] * sb) / (sa + sb);
+    dir[3 * id + d] = dir[3 * a + d] * sa + dir[3 * b + d] * sb;
+  }
+}
+const level = (id) => id < N ? 0 : Math.min(1, Math.max(0, Math.log(Math.max(Tr.h[id - N], hmin) / hmin) / Math.log(hroot / hmin)));
+for (let id = 0; id < NN; id++) {
+  const x = dir[3 * id], y = dir[3 * id + 1], z = dir[3 * id + 2], n = Math.hypot(x, y, z) || 1, r = R * (1 - level(id));
+  tree[3 * id] = x / n * r; tree[3 * id + 1] = y / n * r; tree[3 * id + 2] = z / n * r;
+}
+for (let id = 0; id < NN; id++) { cloud[3 * id] -= cx; cloud[3 * id + 1] -= cy; cloud[3 * id + 2] -= cz; }
+const ccloud = new Float32Array(3 * NC), ctree = new Float32Array(3 * NC);
+for (let i = 0; i < NC; i++) {
+  const x = Cb.p[3 * i] - cx, y = Cb.p[3 * i + 1] - cy, z = Cb.p[3 * i + 2] - cz, n = Math.hypot(x, y, z) || 1;
+  ccloud.set([x, y, z], 3 * i);
+  const r = R * (Cb.t[i] >= 3 ? 1.24 : 1.12) + ((i * 7919) % 97) / 97 * 6;
+  ctree.set([x / n * r, y / n * r, z / n * r], 3 * i);
+}
+const nodeName = (id) => (id < N ? Wd.w[id] : Tr.name[id - N].split("|")[0].replace(/_/g, " "));
+const comboText = (i) => [0, 1, 2].map((k) => Cb.parts[3 * i + k]).filter((x) => x >= 0).map((x) => Wd.w[x]).join(" ");
+function members(id, cap = 1e9) {
+  const out = [], st = [id];
+  while (st.length && out.length < cap) { const x = st.pop(); if (x < N) out.push(x); else st.push(Tr.r[x - N], Tr.l[x - N]); }
+  return out;
+}
+
+// ------------------------------------------------------------------ colours
+const hsl = (h, s, l) => new THREE.Color().setHSL(h, s, l);
+const palette = (k) => Array.from({ length: k }, (_, i) => hsl((i * 0.618034) % 1, 0.62, i % 2 ? 0.66 : 0.58));
+const lexPal = palette(M.lex.length);
+// Qwen's branches: split the highest node until there are as many branches as WordNet categories
+const branchOf = new Int32Array(N);
+{
+  let open = [NN - 1];
+  while (open.length < M.lex.length) {
+    open.sort((a, b) => (b < N ? -1 : Tr.h[b - N]) - (a < N ? -1 : Tr.h[a - N]));
+    const top = open.shift();
+    if (top < N) { open.push(top); break; }
+    open.push(Tr.l[top - N], Tr.r[top - N]);
+  }
+  open.sort((a, b) => size(b) - size(a));
+  open.forEach((root, c) => members(root).forEach((m) => (branchOf[m] = c)));
+  var branchRoots = open;
+}
+const branchPal = palette(M.lex.length);
+const TYPE_COL = ["#ffcf70", "#7f93c4", "#9a7ee0", "#ff9a6b", "#6c7fae", "#5aa7c9"];
+const hidden = new Set();        // categories switched off in the legend
+let colorBy = "wordnet", comboBy = "type";
+
+// ------------------------------------------------------------------ three
+const canvas = $("#gl");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b1022);
+const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 5000);
+camera.position.set(0, 30, 210);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.autoRotate = true; controls.autoRotateSpeed = 0.35;
+controls.addEventListener("start", () => (controls.autoRotate = false));
+
+const uni = { morph: { value: 0 }, scale: { value: 300 } };
+const pointMat = (base) => new THREE.ShaderMaterial({
+  uniforms: uni, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `attribute vec3 p2; attribute vec3 col; attribute float alpha; uniform float morph; uniform float scale;
+    varying vec3 vC; varying float vA;
+    void main(){ vec4 mv = modelViewMatrix * vec4(mix(position, p2, morph), 1.0);
+      gl_PointSize = clamp(${base.toFixed(2)} * scale / -mv.z, 1.2, 36.0); gl_Position = projectionMatrix * mv; vC = col; vA = alpha; }`,
+  fragmentShader: `varying vec3 vC; varying float vA;
+    void main(){ float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard;
+      float g = smoothstep(0.5, 0.0, d); float a = vA * (0.75 * g * g + 0.25 * g); gl_FragColor = vec4(vC * a, a); }`,
+});
+function layer(n, p1, p2, base) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(p1, 3));
+  g.setAttribute("p2", new THREE.BufferAttribute(p2, 3));
+  g.setAttribute("col", new THREE.BufferAttribute(new Float32Array(3 * n), 3));
+  g.setAttribute("alpha", new THREE.BufferAttribute(new Float32Array(n), 1));
+  const pts = new THREE.Points(g, pointMat(base));
+  pts.frustumCulled = false; scene.add(pts);
+  return pts;
+}
+const wordPts = layer(N, cloud.subarray(0, 3 * N), tree.subarray(0, 3 * N), 3.0);
+const comboPts = layer(NC, ccloud, ctree, 1.6);
+
+const lineMat = new THREE.ShaderMaterial({
+  uniforms: uni, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `attribute vec3 p2; attribute vec4 col; uniform float morph; varying vec4 vC;
+    void main(){ vC = col; gl_Position = projectionMatrix * modelViewMatrix * vec4(mix(position, p2, morph), 1.0); }`,
+  fragmentShader: `varying vec4 vC; void main(){ gl_FragColor = vec4(vC.rgb * vC.a, vC.a); }`,
+});
+const edges = new THREE.LineSegments(new THREE.BufferGeometry(), lineMat);
+edges.frustumCulled = false; scene.add(edges);
+const hi = new THREE.LineSegments(new THREE.BufferGeometry(), lineMat);
+hi.frustumCulled = false; scene.add(hi);
+
+const GOLD = new THREE.Color("#f2cf74"), CORAL = new THREE.Color("#e98b6a"), WHITE = new THREE.Color("#ffffff");
+function segs(list, colorOf, aOf) {    // list of [from, to] node ids or {a:[xyz,xyz], b:[xyz,xyz]}
+  const p = new Float32Array(list.length * 6), q = new Float32Array(list.length * 6), c = new Float32Array(list.length * 8);
+  list.forEach((s, i) => {
+    const [A1, A2, B1, B2] = s.length === 4 ? s : [cloud.subarray(3 * s[0], 3 * s[0] + 3), tree.subarray(3 * s[0], 3 * s[0] + 3),
+      cloud.subarray(3 * s[1], 3 * s[1] + 3), tree.subarray(3 * s[1], 3 * s[1] + 3)];
+    p.set(A1, 6 * i); p.set(B1, 6 * i + 3); q.set(A2, 6 * i); q.set(B2, 6 * i + 3);
+    const col = colorOf(s), a = aOf(s);
+    c.set([col.r, col.g, col.b, a, col.r, col.g, col.b, a], 8 * i);
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(p, 3));
+  g.setAttribute("p2", new THREE.BufferAttribute(q, 3));
+  g.setAttribute("col", new THREE.BufferAttribute(c, 4));
+  return g;
+}
+
+// ------------------------------------------------------------------ state
+const sliderToSize = (v) => Math.max(1, Math.round(Math.exp((v / 100) * Math.log(Math.max(2, N / 4)))));
+let edgeMin = 1, nameMin = 1, sel = null, morph = 0, mraw = 0, morphTo = 0;
+const typeOn = [true, false, true, true, false, true];
+const lit = new Uint8Array(N), litC = new Uint8Array(NC);   // highlighted by the selection
+
+function paintWords() {
+  const col = wordPts.geometry.attributes.col.array, al = wordPts.geometry.attributes.alpha.array;
+  for (let i = 0; i < N; i++) {
+    const cat = colorBy === "wordnet" ? Wd.lex[i] : branchOf[i];
+    const c = (colorBy === "wordnet" ? lexPal : branchPal)[cat];
+    col[3 * i] = c.r; col[3 * i + 1] = c.g; col[3 * i + 2] = c.b;
+    let a = hidden.has(cat) ? 0.06 : 0.95;
+    if (sel && !lit[i]) a *= 0.25;
+    if (sel && lit[i]) a = 1;
+    al[i] = a;
+  }
+  wordPts.geometry.attributes.col.needsUpdate = true; wordPts.geometry.attributes.alpha.needsUpdate = true;
+}
+function paintCombos() {
+  const col = comboPts.geometry.attributes.col.array, al = comboPts.geometry.attributes.alpha.array;
+  const tc = TYPE_COL.map((x) => new THREE.Color(x));
+  for (let i = 0; i < NC; i++) {
+    const t = Cb.t[i];
+    let c = tc[t];
+    if (comboBy === "near") { const w = Cb.near[i]; c = colorBy === "wordnet" ? lexPal[Wd.lex[w]] : branchPal[branchOf[w]]; }
+    col[3 * i] = c.r; col[3 * i + 1] = c.g; col[3 * i + 2] = c.b;
+    let a = typeOn[t] ? (t === 0 || t === 3 ? 0.55 : 0.32) : 0;
+    if (sel && typeOn[t]) a = litC[i] ? 1 : a * 0.2;
+    al[i] = a;
+  }
+  comboPts.geometry.attributes.col.needsUpdate = true; comboPts.geometry.attributes.alpha.needsUpdate = true;
+}
+function drawEdges() {
+  const list = [];
+  for (let i = 0; i < K; i++) {
+    const id = N + i;
+    if (Tr.n[i] < edgeMin) continue;
+    for (const ch of [Tr.l[i], Tr.r[i]]) if (size(ch) >= edgeMin || edgeMin <= 1) list.push([id, ch]);
+  }
+  edges.geometry.dispose();
+  edges.geometry = segs(list, (s) => (Tr.agree[s[0] - N] === 2 ? GOLD : Tr.agree[s[0] - N] === 1 ? GOLD : CORAL),
+    (s) => (sel ? 0.05 : 0.08 + 0.22 * Math.min(1, Math.log2(size(s[1]) + 1) / 9)));
+}
+function drawHighlight() {
+  const list = [];
+  if (sel) {
+    if (sel.kind === "combo") {
+      const i = sel.id;
+      for (let k = 0; k < 3; k++) {
+        const w = Cb.parts[3 * i + k]; if (w < 0) continue;
+        list.push([ccloud.subarray(3 * i, 3 * i + 3), ctree.subarray(3 * i, 3 * i + 3),
+          cloud.subarray(3 * w, 3 * w + 3), tree.subarray(3 * w, 3 * w + 3)]);
+      }
+    } else {
+      let x = sel.id;
+      while (parent[x] >= 0) { list.push([parent[x], x]); x = parent[x]; }
+    }
+  }
+  hi.geometry.dispose();
+  hi.geometry = segs(list, () => WHITE, () => 0.85);
+}
+
+// ------------------------------------------------------------------ labels
+const LAB = 240, labels = [];
+for (let i = 0; i < LAB; i++) { const d = document.createElement("div"); d.className = "lb"; d.style.display = "none"; $("#labels").appendChild(d); labels.push(d); }
+let shown = [];   // {kind, id, el}
+const v3 = new THREE.Vector3();
+function posOf(kind, id, out) {
+  const m = morph;
+  const A = kind === "combo" ? ccloud : cloud, B = kind === "combo" ? ctree : tree;
+  return out.set(A[3 * id] + (B[3 * id] - A[3 * id]) * m, A[3 * id + 1] + (B[3 * id + 1] - A[3 * id + 1]) * m,
+    A[3 * id + 2] + (B[3 * id + 2] - A[3 * id + 2]) * m);
+}
+function screen(kind, id) {
+  posOf(kind, id, v3).project(camera);
+  if (v3.z > 1 || Math.abs(v3.x) > 1.05 || Math.abs(v3.y) > 1.05) return null;
+  return [(v3.x + 1) / 2 * innerWidth, (1 - v3.y) / 2 * innerHeight, v3.z];
+}
+function refreshLabels() {
+  const cand = [];
+  const cam = camera.position;
+  if (sel) {
+    if (sel.kind === "combo") { cand.push({ kind: "combo", id: sel.id, pr: 1e9 }); for (let k = 0; k < 3; k++) { const w = Cb.parts[3 * sel.id + k]; if (w >= 0) cand.push({ kind: "word", id: w, pr: 1e8 }); } }
+    else { cand.push({ kind: sel.id < N ? "word" : "node", id: sel.id, pr: 1e9 }); let x = parent[sel.id], s = 0; while (x >= 0) { if (size(x) >= 3) cand.push({ kind: "node", id: x, pr: 1e8 - s++ }); x = parent[x]; } }
+  }
+  for (let i = 0; i < K; i++) {        // a branch called what its parent is called leaves the label to the parent
+    if (Tr.n[i] < nameMin) continue;
+    const up = parent[N + i];
+    if (up >= 0 && nodeName(up) === nodeName(N + i) && Tr.n[up - N] >= nameMin) continue;
+    cand.push({ kind: "node", id: N + i, pr: 1e6 + Tr.n[i] });
+  }
+  const near = (kind, n, P, Q, on) => {
+    const arr = [];
+    for (let i = 0; i < n; i++) {
+      if (on && !on(i)) continue;
+      const x = P[3 * i] + (Q[3 * i] - P[3 * i]) * morph - cam.x, y = P[3 * i + 1] + (Q[3 * i + 1] - P[3 * i + 1]) * morph - cam.y,
+        z = P[3 * i + 2] + (Q[3 * i + 2] - P[3 * i + 2]) * morph - cam.z;
+      arr.push([x * x + y * y + z * z, i]);
+    }
+    arr.sort((a, b) => a[0] - b[0]);
+    return arr.slice(0, 260);
+  };
+  for (const [d, i] of near("word", N, cloud, tree, (i) => !hidden.has(colorBy === "wordnet" ? Wd.lex[i] : branchOf[i]) && (!sel || lit[i])))
+    cand.push({ kind: "word", id: i, pr: 1e4 / (1 + Math.sqrt(d)) + (sel ? 50 : 0) });
+  for (const [d, i] of near("combo", NC, ccloud, ctree, (i) => typeOn[Cb.t[i]] && (!sel || litC[i])).slice(0, 80))
+    cand.push({ kind: "combo", id: i, pr: 0.6e4 / (1 + Math.sqrt(d)) });
+  cand.sort((a, b) => b.pr - a.pr);
+  const placed = [], boxes = [];
+  for (const c of cand) {
+    if (placed.length >= LAB) break;
+    if (placed.some((p) => p.kind === c.kind && p.id === c.id)) continue;
+    const s = screen(c.kind, c.id); if (!s) continue;
+    const text = c.kind === "node" ? nodeName(c.id) : c.kind === "word" ? Wd.w[c.id] : comboText(c.id);
+    const w = text.length * (c.kind === "node" ? 8.5 : 6.6) + 8, h = c.kind === "node" ? 20 : 15;
+    const box = [s[0] + 5, s[1] - h / 2, w, h];
+    if (boxes.some((b) => box[0] < b[0] + b[2] && b[0] < box[0] + box[2] && box[1] < b[1] + b[3] && b[1] < box[1] + box[3])) continue;
+    boxes.push(box); placed.push({ ...c, text });
+  }
+  shown = placed.map((p, i) => {
+    const el = labels[i];
+    el.textContent = p.text;
+    el.className = "lb " + p.kind + (p.kind === "node" && Tr.agree[p.id - N] === 0 ? " miss" : "") +
+      (sel && ((sel.kind === "combo" && p.kind === "combo" && p.id === sel.id) || (sel.kind !== "combo" && p.id === sel.id)) ? " sel" : "");
+    el.style.display = "block";
+    return { ...p, el };
+  });
+  for (let i = placed.length; i < LAB; i++) labels[i].style.display = "none";
+}
+function moveLabels() {
+  for (const s of shown) {
+    const p = screen(s.kind, s.id);
+    if (!p) { s.el.style.opacity = 0; continue; }
+    s.el.style.opacity = 1;
+    s.el.style.transform = `translate(${(p[0] + 5).toFixed(1)}px, ${(p[1] - 8).toFixed(1)}px)`;
+  }
+}
+
+// ------------------------------------------------------------------ selection & info
+function select(kind, id, fly = true) {
+  lit.fill(0); litC.fill(0);
+  sel = kind ? { kind, id } : null;
+  if (sel) {
+    if (kind === "combo") { for (let k = 0; k < 3; k++) { const w = Cb.parts[3 * id + k]; if (w >= 0) lit[w] = 1; } litC[id] = 1; }
+    else {
+      let g = id;                             // light up the neighbourhood: the smallest branch with 8+ words
+      while (parent[g] >= 0 && size(g) < 8) g = parent[g];
+      members(id < N ? g : id, 3000).forEach((m) => (lit[m] = 1));
+      if (id < N) for (let i = 0; i < NC; i++) for (let k = 0; k < 3; k++) if (Cb.parts[3 * i + k] === id) litC[i] = 1;
+    }
+    if (fly) flyTo(kind === "combo" ? "combo" : kind, id);
+    history.replaceState(null, "", "#" + (kind === "combo" ? "c=" : kind === "node" ? "n=" : "w=") + encodeURIComponent(kind === "combo" ? comboText(id) : kind === "node" ? id : Wd.w[id]));
+  } else history.replaceState(null, "", location.pathname + location.search);
+  paintWords(); paintCombos(); drawEdges(); drawHighlight(); refreshLabels(); showInfo();
+}
+function qwenChain(id) {
+  const out = []; let x = parent[id], last = "";
+  while (x >= 0) {
+    const nm = nodeName(x);
+    if (nm !== last) out.push(`<li><button data-n="${x}"><span class="qn">${esc(nm)}</span></button><small>${size(x)}</small></li>`);
+    last = nm; x = parent[x];
+  }
+  return out.join("");
+}
+function wnChain(path) { return path.split(">").reverse().slice(1).map((p) => `<li>${esc(p.replace(/_/g, " "))}</li>`).join(""); }
+function wordButtons(ids) { return ids.map((i) => `<button data-w="${i}">${esc(Wd.w[i])}</button>`).join(""); }
+function showInfo() {
+  const box = $("#info"), body = $("#infoBody");
+  if (!sel) { box.style.display = "none"; return; }
+  let h = "";
+  if (sel.kind === "word") {
+    const i = sel.id, combos = [];
+    for (let c = 0; c < NC && combos.length < 14; c++) if (litC[c] && (Cb.t[c] === 0 || Cb.t[c] === 3)) combos.push(c);
+    let g = i; while (parent[g] >= 0 && size(g) < 8) g = parent[g];
+    h = `<h2>${esc(Wd.w[i])}</h2><div class="sub">${esc(M.lex[Wd.lex[i]].replace("noun.", ""))} in WordNet. Asked what kind of thing it is, Qwen says <span class="qn">${esc((Wd.kind[i] || "–").replace(/_/g, " "))}</span>.</div>
+      <div class="cols"><div><div class="k">Qwen's branches, upward</div><ul class="chain qc">${qwenChain(i)}</ul></div>
+      <div><div class="k">WordNet's hypernyms, upward</div><ul class="chain wc">${wnChain(Wd.path[i])}</ul></div></div>
+      <div class="k">Its branch in Qwen</div><div class="members">${wordButtons(members(g, 40).filter((x) => x !== i))}</div>
+      ${combos.length ? `<div class="k">WordNet compounds with it</div><div class="members">${combos.map((c) => `<button data-c="${c}">${esc(comboText(c))}</button>`).join("")}</div>` : ""}`;
+  } else if (sel.kind === "node") {
+    const k = sel.id - N, names = Tr.name[k].replace(/_/g, " ").split("|"), mem = members(sel.id, 60);
+    const ag = Tr.agree[k];
+    h = `<h2 class="qn" style="font-size:28px">${esc(names[0] || "–")}</h2>
+      <div class="sub">A branch of ${Tr.n[k]} words. Qwen's other answers: <span class="qn">${esc(names.slice(1).join(", ") || "–")}</span></div>
+      <div class="big">WordNet: every member is a <span class="w">${esc(Tr.lcs[k].replace(/_/g, " ") || "–")}</span>.
+        ${ag === 2 ? "Qwen's name is on their common WordNet ancestry." : ag === 1 ? "One of Qwen's three answers is on their common WordNet ancestry." : '<span class="m">None of Qwen\'s answers is on their common WordNet ancestry.</span>'}</div>
+      <div class="cols"><div><div class="k">Inside it</div><ul class="chain qc">${[Tr.l[k], Tr.r[k]].map((c) => `<li><button data-${c < N ? "w" : "n"}="${c}"><span class="${c < N ? "" : "qn"}">${esc(nodeName(c))}</span></button><small>${size(c)}</small></li>`).join("")}</ul></div>
+      <div><div class="k">Above it</div><ul class="chain qc">${qwenChain(sel.id)}</ul></div></div>
+      <div class="k">Members${Tr.n[k] > 60 ? " (first 60)" : ""}</div><div class="members">${wordButtons(mem)}</div>`;
+  } else {
+    const i = sel.id, t = Cb.t[i], parts = [0, 1, 2].map((k) => Cb.parts[3 * i + k]).filter((x) => x >= 0);
+    const comp = Cb.comp[i], cat = Cb.cat[i];
+    h = `<h2>${esc(comboText(i))}</h2><div class="sub">${esc(M.meta.types[t])}${t === 0 || t === 3 ? (comp === 1 ? ", compositional in WordNet" : ", not compositional in WordNet") : ""}</div>
+      <div class="big">Asked what it is, Qwen says <span class="qn">${esc(Cb.said[i] || "(not asked)")}</span>.</div>
+      ${cat >= 0 ? `<div class="big">WordNet's category for ${t === 1 || t === 4 ? "the real compound it controls" : "it"}: <span class="w">${esc(Wd.w[cat])}</span></div>` : ""}
+      <div class="k">Its state lands nearest to</div><div class="members">${wordButtons([Cb.near[i]])}</div>
+      <div class="k">Outside the span of its words</div><div class="big">${(Cb.nov[i] * 100).toFixed(0)}%</div>
+      <div class="k">Its words</div><div class="members">${wordButtons(parts)}</div>`;
+  }
+  body.innerHTML = h;
+  box.style.display = "block";
+}
+$("#info").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.classList.contains("close")) return select(null);
+  if (b.dataset.w) select("word", +b.dataset.w);
+  else if (b.dataset.n) select("node", +b.dataset.n);
+  else if (b.dataset.c) select("combo", +b.dataset.c);
+});
+
+// ------------------------------------------------------------------ camera flight
+let flight = null;
+function flyTo(kind, id) {
+  const p = posOf(kind, id, new THREE.Vector3()).clone();
+  const dist = kind === "node" ? Math.min(220, 25 + 6 * Math.sqrt(size(id))) : 34;
+  const dirv = camera.position.clone().sub(controls.target).normalize();
+  flight = { t: 0, from: camera.position.clone(), fromT: controls.target.clone(), to: p.clone().add(dirv.multiplyScalar(dist)), toT: p };
+  controls.autoRotate = false;
+}
+
+// ------------------------------------------------------------------ picking
+let down = null;
+canvas.addEventListener("pointerdown", (e) => (down = [e.clientX, e.clientY]));
+canvas.addEventListener("pointerup", (e) => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+  let best = null, bd = 16 * 16;
+  const test = (kind, id) => { const s = screen(kind, id); if (!s) return; const d = (s[0] - e.clientX) ** 2 + (s[1] - e.clientY) ** 2; if (d < bd || (best && d === bd && s[2] < best.z)) { bd = d; best = { kind, id, z: s[2] }; } };
+  for (const s of shown) if (s.kind === "node") test("node", s.id);
+  for (let i = 0; i < N; i++) if (!hidden.has(colorBy === "wordnet" ? Wd.lex[i] : branchOf[i])) test("word", i);
+  for (let i = 0; i < NC; i++) if (typeOn[Cb.t[i]]) test("combo", i);
+  select(best ? best.kind : null, best ? best.id : 0);
+});
+
+// ------------------------------------------------------------------ controls
+function setMode(t) { morphTo = t; $("#mCloud").classList.toggle("on", t === 0); $("#mTree").classList.toggle("on", t === 1); }
+$("#mCloud").onclick = () => setMode(0); $("#mTree").onclick = () => setMode(1);
+function sliders() {
+  edgeMin = sliderToSize(+$("#edgeMin").value); nameMin = sliderToSize(+$("#nameMin").value);
+  $("#edgeV").textContent = edgeMin === 1 ? "every word" : `${edgeMin} words`;
+  $("#nameV").textContent = `${nameMin} words`;
+  drawEdges(); refreshLabels();
+}
+$("#edgeMin").oninput = sliders; $("#nameMin").oninput = sliders;
+function legend() {
+  const names = colorBy === "wordnet" ? M.lex.map((x) => x.replace("noun.", "")) : branchRoots.map((r) => nodeName(r));
+  const pal = colorBy === "wordnet" ? lexPal : branchPal;
+  const counts = new Array(names.length).fill(0);
+  for (let i = 0; i < N; i++) counts[colorBy === "wordnet" ? Wd.lex[i] : branchOf[i]]++;
+  const order = names.map((_, i) => i).sort((a, b) => counts[b] - counts[a]);
+  $("#legend").innerHTML = order.map((i) => `<button data-i="${i}" class="${hidden.has(i) ? "off" : ""}" aria-pressed="${!hidden.has(i)}" title="${counts[i]} words"><span class="dot" style="background:#${pal[i].getHexString()}"></span><span class="${colorBy === "qwen" ? "qn" : ""}">${esc(names[i])}</span></button>`).join("");
+}
+$("#legend").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const i = +b.dataset.i;
+  if (e.shiftKey || e.altKey) { hidden.clear(); for (let k = 0; k < M.lex.length; k++) if (k !== i) hidden.add(k); }
+  else hidden.has(i) ? hidden.delete(i) : hidden.add(i);
+  legend(); paintWords(); refreshLabels();
+});
+$("#colorBy").onchange = (e) => { colorBy = e.target.value; hidden.clear(); legend(); paintWords(); paintCombos(); };
+$("#comboColor").onchange = (e) => { comboBy = e.target.value; paintCombos(); };
+{
+  const cnt = M.meta.types.map((_, t) => Cb.t.filter((x) => x === t).length);
+  $("#types").innerHTML = M.meta.types.map((name, t) => cnt[t] ? `<label><span><input type="checkbox" data-t="${t}" ${typeOn[t] ? "checked" : ""}><span class="dot" style="background:${TYPE_COL[t]}"></span>${esc(name)}s</span><small>${cnt[t].toLocaleString()}</small></label>` : "").join("");
+  $("#types").addEventListener("change", (e) => { typeOn[+e.target.dataset.t] = e.target.checked; paintCombos(); refreshLabels(); });
+}
+$("#toggle").onclick = () => { const o = $("#ctl").classList.toggle("open"); $("#toggle").setAttribute("aria-expanded", o); };
+
+// search: words, branch names, combos
+let comboIndex = null;
+function suggestions(q) {
+  q = q.trim().toLowerCase(); if (!q) return [];
+  const out = [];
+  for (let i = 0; i < N && out.length < 6; i++) if (Wd.w[i].startsWith(q)) out.push({ kind: "word", id: i, text: Wd.w[i], note: "word" });
+  const seen = new Set();
+  for (let k = K - 1; k >= 0 && out.length < 10; k--) {
+    const nm = Tr.name[k].split("|")[0].replace(/_/g, " ");
+    if (nm.startsWith(q) && Tr.n[k] >= 3 && !seen.has(nm)) { seen.add(nm); out.push({ kind: "node", id: N + k, text: nm, note: `branch of ${Tr.n[k]}` }); }
+  }
+  if (q.includes(" ") || out.length < 4) {
+    comboIndex ||= Array.from({ length: NC }, (_, i) => comboText(i));
+    for (let i = 0; i < NC && out.length < 14; i++) if (comboIndex[i].startsWith(q)) out.push({ kind: "combo", id: i, text: comboIndex[i], note: M.meta.types[Cb.t[i]] });
+  }
+  return out;
+}
+$("#search").addEventListener("input", (e) => {
+  $("#sugs").innerHTML = suggestions(e.target.value).map((s) => `<button class="sug" data-k="${s.kind}" data-i="${s.id}">${s.kind === "node" ? `<span class="qn">${esc(s.text)}</span>` : esc(s.text)}<small>${esc(s.note)}</small></button>`).join("");
+});
+$("#search").addEventListener("keydown", (e) => { if (e.key === "Enter") { const s = suggestions(e.target.value)[0]; if (s) { select(s.kind, s.id); $("#sugs").innerHTML = ""; } } });
+$("#sugs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { const k = b.dataset.k, i = +b.dataset.i; if (k === "combo" && !typeOn[Cb.t[i]]) { typeOn[Cb.t[i]] = true; $(`#types input[data-t="${Cb.t[i]}"]`).checked = true; } select(k, i); $("#sugs").innerHTML = ""; } });
+
+// keyboard flight
+const keys = new Set();
+addEventListener("keydown", (e) => { if (e.target.tagName === "INPUT") return; if (e.key === "Escape") select(null); keys.add(e.key.toLowerCase()); });
+addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
+
+// ------------------------------------------------------------------ findings
+{
+  const r = M.report, nn = r.node_names.all;
+  const rhos = r.layers.map((x) => x.rho), mx = Math.max(0.01, ...rhos.map(Math.abs));
+  const gain = r.category_gain.map((g) => `<tr><td>${g.words} words, ${g.wordnet_says}</td><td>${g.mean >= 0 ? "+" : ""}${g.mean.toFixed(3)} <span style="color:var(--muted)">(${g.n})</span></td></tr>`).join("");
+  $("#find").innerHTML = `<div class="t">What this run found</div>
+    <div class="row"><span>Word similarity vs <span class="w">WordNet</span>, by layer</span></div>
+    <div id="bars" aria-label="Correlation by layer">${rhos.map((v) => `<div style="height:${Math.max(2, 100 * Math.abs(v) / mx)}%;opacity:${v < 0 ? 0.35 : 1}" title="${v.toFixed(3)}"></div>`).join("")}</div>
+    <div id="barsx"><span>embedding</span><span>block ${r.layers[r.layers.length - 1].layer}</span></div>
+    <table>
+      <tr><td>Tree vs WordNet categories (AMI)</td><td>${r.lexname.block.toFixed(2)}</td></tr>
+      <tr><td><span class="q">Qwen's</span> branch names on <span class="w">WordNet's</span> ancestry</td><td>${(100 * nn.on1).toFixed(0)}%</td></tr>
+      <tr><td>…the same names shuffled</td><td>${(100 * nn.null_on1).toFixed(0)}%</td></tr>
+      <tr><td colspan="2" style="padding-top:8px;color:var(--muted)">Real modifier minus random, toward WordNet's category:</td></tr>
+      ${gain}
+    </table>
+    <div class="hint">${esc(M.meta.model)}, block ${M.meta.block}, ${N.toLocaleString()} words, ${NC.toLocaleString()} combos, ${esc(M.meta.layout)} layout.</div>`;
+}
+
+// ------------------------------------------------------------------ loop
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); uni.scale.value = innerHeight * 0.9; }
+addEventListener("resize", resize); resize();
+legend(); paintWords(); paintCombos(); sliders();
+{
+  const h = decodeURIComponent(location.hash.slice(1)), [k, v] = [h.slice(0, 2), h.slice(2)];
+  if (k === "w=") { const i = Wd.w.indexOf(v); if (i >= 0) select("word", i); }
+  if (k === "n=" && +v >= N && +v < NN) select("node", +v);
+  if (k === "c=") { const i = Array.from({ length: NC }, (_, i) => comboText(i)).indexOf(v); if (i >= 0) { typeOn[Cb.t[i]] = true; paintCombos(); select("combo", i); } }
+}
+let last = performance.now(), lastLab = 0;
+const fwd = new THREE.Vector3(), right = new THREE.Vector3();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (mraw !== morphTo) {
+    const step = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : dt / 1.4;
+    mraw = morphTo > mraw ? Math.min(morphTo, mraw + step) : Math.max(morphTo, mraw - step);
+    const before = sel && !flight ? posOf(sel.kind, sel.id, new THREE.Vector3()) : null;
+    morph = mraw * mraw * (3 - 2 * mraw); uni.morph.value = morph;
+    if (before) {                          // keep the selection in view while the map changes shape
+      const d = posOf(sel.kind, sel.id, new THREE.Vector3()).sub(before);
+      camera.position.add(d); controls.target.add(d);
+    }
+  }
+  if (flight) {
+    flight.t = Math.min(1, flight.t + dt / 0.9);
+    const e = 1 - Math.pow(1 - flight.t, 3);
+    camera.position.lerpVectors(flight.from, flight.to, e); controls.target.lerpVectors(flight.fromT, flight.toT, e);
+    if (flight.t >= 1) flight = null;
+  }
+  if (keys.size) {
+    const sp = 60 * dt * (keys.has("shift") ? 3 : 1);
+    camera.getWorldDirection(fwd); right.crossVectors(fwd, camera.up).normalize();
+    const mv = new THREE.Vector3();
+    if (keys.has("w")) mv.add(fwd); if (keys.has("s")) mv.sub(fwd);
+    if (keys.has("d")) mv.add(right); if (keys.has("a")) mv.sub(right);
+    if (keys.has("e")) mv.add(camera.up); if (keys.has("q")) mv.sub(camera.up);
+    if (mv.lengthSq()) { mv.normalize().multiplyScalar(sp); camera.position.add(mv); controls.target.add(mv); controls.autoRotate = false; }
+  }
+  controls.update();
+  if (now - lastLab > 220) { refreshLabels(); lastLab = now; }
+  moveLabels();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
